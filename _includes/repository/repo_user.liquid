@@ -1,18 +1,20 @@
-{% assign user = site.data.github.users[include.username] %}
+{% assign user_data = site.data.github.users[include.username] %}
 
 <a class="repo-card repo-user-card" href="https://github.com/{{ include.username }}">
-  {% if user.avatar_url %}
-    <img class="repo-user-avatar" src="{{ user.avatar_url }}&s=128" alt="{{ include.username }}" width="64" height="64">
+  {% if user_data.avatar_url %}
+    <img class="repo-user-avatar" src="{{ user_data.avatar_url }}&s=128" alt="{{ include.username }}" width="64" height="64">
   {% endif %}
   <div>
     <div class="repo-card-title">
-      <span>{% if user.name %}{{ user.name }}{% else %}{{ include.username }}{% endif %}</span>
+      <span>
+        {%- if user_data.name %}{{ user_data.name }}{% else %}{{ include.username }}{% endif -%}
+      </span>
     </div>
     <div class="repo-card-description">@{{ include.username }}</div>
-    {% if user.public_repos %}
+    {% if user_data.public_repos %}
       <div class="repo-card-meta">
-        <span>{{ user.public_repos }} repositories</span>
-        <span>{{ user.followers }} followers</span>
+        <span>{{ user_data.public_repos }} repositories</span>
+        <span>{{ user_data.followers }} followers</span>
       </div>
     {% endif %}
   </div>
